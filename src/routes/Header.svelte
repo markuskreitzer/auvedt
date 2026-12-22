@@ -1,7 +1,9 @@
 <script>
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import logo from '$lib/images/logo_cropped.png';
 	import github from '$lib/images/github.svg';
+
+	const pathname = $derived(page.url.pathname);
 </script>
 
 <header>
@@ -16,22 +18,22 @@
 			<path d="M0,0 L1,2 C1.5,3 1.5,3 2,3 L2,0 Z" />
 		</svg>
 		<ul>
-			<li aria-current={$page.url.pathname === '/' ? 'page' : undefined}>
+			<li aria-current={pathname === '/' ? 'page' : undefined}>
 				<a href="/">Home</a>
 			</li>
-			<li aria-current={$page.url.pathname === '/about' ? 'page' : undefined}>
+			<li aria-current={pathname === '/about' ? 'page' : undefined}>
 				<a href="/about">About</a>
 			</li>
-			<li aria-current={$page.url.pathname.startsWith('/demo') ? 'page' : undefined}>
+			<li aria-current={pathname.startsWith('/demo') ? 'page' : undefined}>
 				<a href="/demo">Demo</a>
 			</li>
-			<li aria-current={$page.url.pathname.startsWith('/vehicle') ? 'page' : undefined}>
+			<li aria-current={pathname.startsWith('/vehicle') ? 'page' : undefined}>
 				<a href="/vehicle">Vehicles</a>
 			</li>
-			<li aria-current={$page.url.pathname.startsWith('/vehicle/new') ? 'page' : undefined}>
+			<li aria-current={pathname.startsWith('/vehicle/new') ? 'page' : undefined}>
 				<a href="/vehicle/new">Add Vehicle</a>
 			</li>
-			<li aria-current={$page.url.pathname.startsWith('/vehicle/track') ? 'page' : undefined}>
+			<li aria-current={pathname.startsWith('/vehicle/track') ? 'page' : undefined}>
 				<a href="/vehicle/track">Track</a>
 			</li>
 		</ul>
